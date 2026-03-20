@@ -7,7 +7,6 @@ export default function Dashboard() {
   const router = useRouter();
   const { email } = useLocalSearchParams();
 
-  // Handle TypeScript string/array ambiguity safely
   const userEmail = Array.isArray(email) ? email[0] : email;
   const displayName = userEmail 
     ? userEmail.split('@')[0].charAt(0).toUpperCase() + userEmail.split('@')[0].slice(1) 
@@ -15,16 +14,13 @@ export default function Dashboard() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      {/* MAIN CONTAINER: This acts as the outer shell */}
       <View style={styles.mainContainer}>
         
-        {/* HEADER SECTION */}
         <View style={styles.header}>
           <Text style={styles.greeting}>Main Dashboard</Text>
           <View style={styles.divider} />
         </View>
 
-        {/* INFO CARD: The "Inner Container" holding user data */}
         <View style={styles.infoCard}>
           <View style={styles.userCircle}>
              <Text style={styles.avatarInitial}>{displayName.charAt(0)}</Text>
@@ -35,7 +31,6 @@ export default function Dashboard() {
           </View>
         </View>
 
-        {/* NAVIGATION CONTAINER */}
         <View style={styles.navContainer}>
           <TouchableOpacity 
             style={styles.navButton}
